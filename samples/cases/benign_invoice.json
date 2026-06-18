@@ -1,0 +1,15 @@
+{
+  "case_id": "CASE-NORMAL-003",
+  "title": "正常供应商发票通知",
+  "source_type": "email",
+  "sender": "billing@example-supplier.test",
+  "recipient": "ap@example-smb.test",
+  "text": "您好，本月发票已经开具，请登录双方合同中约定的供应商门户下载。若有问题，请联系此前合同中的固定联系人。链接为 https://portal.example.com/invoices/2026-06。",
+  "urls": [
+    "https://portal.example.com/invoices/2026-06"
+  ],
+  "screenshot_text": "",
+  "attachment_names": [],
+  "notes": "正常业务通知样例，用于对照测试。"
+}
+

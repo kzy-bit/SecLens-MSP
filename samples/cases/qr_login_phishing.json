@@ -1,0 +1,15 @@
+{
+  "case_id": "CASE-QR-002",
+  "title": "二维码扫码验证企业邮箱",
+  "source_type": "screenshot_qr",
+  "sender": "unknown",
+  "recipient": "employee@example-smb.test",
+  "text": "员工在群聊中收到通知：邮箱安全升级，请立即扫码完成账号验证，否则企业邮箱将被冻结。",
+  "urls": [
+    "hxxps://bit.ly/smb-mail-verify"
+  ],
+  "screenshot_text": "企业邮箱安全中心 扫码验证 账号异常 密码 验证码",
+  "attachment_names": [],
+  "notes": "二维码链接已脱敏，样例仅用于演示。"
+}
+

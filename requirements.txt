@@ -1,0 +1,7 @@
+# The current MVP uses the Python standard library.
+# Optional dependencies for future web and multimodal features:
+# streamlit>=1.36.0
+# pillow>=10.0.0
+# pytesseract>=0.3.10
+# qrcode>=7.4.2
+

@@ -1,0 +1,31 @@
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+
+from .agents.analyzer import analyze_case
+from .parsers.input_loader import load_case
+from .report.markdown import render_markdown
+
+
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(prog="seclens", description="SecLens-MSP phishing and fraud triage CLI")
+    subparsers = parser.add_subparsers(dest="command", required=True)
+
+    analyze_parser = subparsers.add_parser("analyze", help="Analyze one case file and generate a Markdown report")
+    analyze_parser.add_argument("input", help="Path to a JSON, TXT, LOG, MD, or EML file")
+    analyze_parser.add_argument("--out", "-o", help="Output Markdown report path")
+
+    args = parser.parse_args(argv)
+    if args.command == "analyze":
+        case = load_case(args.input)
+        result = analyze_case(case)
+        report = render_markdown(result)
+        if args.out:
+            output = Path(args.out)
+            output.parent.mkdir(parents=True, exist_ok=True)
+            output.write_text(report, encoding="utf-8")
+            print(f"Report written to {output}")
+        else:
+            print(report)
+

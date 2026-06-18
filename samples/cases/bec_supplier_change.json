@@ -1,0 +1,17 @@
+{
+  "case_id": "CASE-BEC-001",
+  "title": "供应商收款账户变更邮件",
+  "source_type": "email",
+  "sender": "finance@examp1e-supplier.test",
+  "recipient": "ap@example-smb.test",
+  "text": "您好，由于银行系统升级，我司收款账户已经变更。请贵司今天内将本月发票款项转入新的收款账户。该事项比较紧急，请不要电话确认，直接按附件中的账户信息付款。附件为最新发票和付款说明。访问 hxxp://pay-update-login.test/account/verify 查看详情。",
+  "urls": [
+    "hxxp://pay-update-login.test/account/verify"
+  ],
+  "screenshot_text": "企业邮箱登录 验证账户 密码 继续付款",
+  "attachment_names": [
+    "invoice_payment_update.docx"
+  ],
+  "notes": "由财务人员上报，声称供应商要求当天完成付款。"
+}
+
