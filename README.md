@@ -4,6 +4,8 @@
 
 > English TL;DR: SecLens-MSP is a prototype investigation assistant for SMB security outsourcing scenarios. It analyzes suspicious emails, URLs, QR-code landing pages, screenshots, and text evidence, then generates evidence-linked phishing and fraud triage reports.
 
+![SecLens-MSP Web Demo](docs/assets/seclens-web-demo.png)
+
 ## 项目定位
 
 很多中小企业没有专职安全团队。遇到可疑邮件、二维码、网页链接、聊天截图或附件时，企业通常依赖 IT 运维、财务负责人或外包安服人员进行判断。SecLens-MSP 的目标不是替代安全人员，而是提供一个低成本的初筛与取证助手：
@@ -12,15 +14,17 @@
 - 帮助外包安服人员减少重复性 IOC 提取、URL 检查和报告撰写工作。
 - 帮助求职展示网络安全、数字取证、多模态理解和智能体工具调用能力。
 
-## 当前 MVP 能力
+## 当前落地能力
 
-当前版本先实现一个不依赖大模型 API 的可运行 MVP，便于公开到 GitHub 并在面试中稳定演示。
+当前版本实现了一个不依赖大模型 API 的本地可运行版本，便于公开到 GitHub、面试演示，也可以作为中小企业/外包安服的可疑事件初筛工具。
 
+- 提供浏览器 Web 界面，支持录入可疑邮件、URL、二维码解析结果、截图 OCR 文本、附件名和备注。
 - 支持读取 JSON、TXT、EML 样例事件。
 - 自动提取 URL、域名、IP、邮箱、文件哈希等 IOC。
 - 对钓鱼/BEC/诈骗常见话术进行风险识别。
 - 对 URL 特征进行启发式分析，例如短链、IP 直连、HTTP 明文、可疑路径、品牌仿冒词。
 - 生成包含风险等级、关键发现、证据引用、IOC 列表和处置建议的 Markdown 报告。
+- 支持在浏览器中查看关键发现、IOC、证据链，并下载报告。
 - 预留 OCR、二维码解析、威胁情报查询和大模型 Agent 接口。
 
 ## 为什么对中小企业有价值
@@ -67,11 +71,30 @@ python -m seclens analyze samples/cases/qr_login_phishing.json --out samples/rep
 python -m seclens analyze samples/cases/benign_invoice.json --out samples/reports/benign_invoice.md
 ```
 
+启动本地 Web 工具：
+
+```bash
+python -m seclens web --host 127.0.0.1 --port 8501
+```
+
+Windows 也可以直接运行：
+
+```powershell
+.\scripts\run_web.ps1
+```
+
+然后在浏览器访问：
+
+```text
+http://127.0.0.1:8501
+```
+
 如果没有安装为包，也可以直接指定 `PYTHONPATH`：
 
 ```powershell
 $env:PYTHONPATH="src"
 python -m seclens analyze samples/cases/bec_supplier_change.json --out samples/reports/bec_supplier_change.md
+python -m seclens web --host 127.0.0.1 --port 8501
 ```
 
 运行测试：
@@ -114,7 +137,8 @@ python -m unittest discover -s tests
 - 接入二维码解析：自动提取二维码中的 URL 并展开跳转链。
 - 接入威胁情报：查询 urlscan、VirusTotal、PhishTank 或企业内部黑名单。
 - 接入大模型 Agent：根据事件类型自动选择工具并生成可引用证据链。
-- 增加 Web Demo：让用户通过浏览器上传邮件、截图、URL 和附件。
+- 完善 Web Demo：支持图片 OCR、二维码解析、历史事件保存和报告 PDF 导出。
+- 增加轻量级账号权限和本地数据库，支持安服人员维护客户事件历史。
 
 ## 安全声明
 

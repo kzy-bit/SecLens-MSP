@@ -6,6 +6,7 @@ from pathlib import Path
 from .agents.analyzer import analyze_case
 from .parsers.input_loader import load_case
 from .report.markdown import render_markdown
+from .web import run_web
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -15,6 +16,10 @@ def main(argv: list[str] | None = None) -> None:
     analyze_parser = subparsers.add_parser("analyze", help="Analyze one case file and generate a Markdown report")
     analyze_parser.add_argument("input", help="Path to a JSON, TXT, LOG, MD, or EML file")
     analyze_parser.add_argument("--out", "-o", help="Output Markdown report path")
+
+    web_parser = subparsers.add_parser("web", help="Run the local browser-based triage app")
+    web_parser.add_argument("--host", default="127.0.0.1", help="Bind host")
+    web_parser.add_argument("--port", type=int, default=8501, help="Bind port")
 
     args = parser.parse_args(argv)
     if args.command == "analyze":
@@ -28,4 +33,5 @@ def main(argv: list[str] | None = None) -> None:
             print(f"Report written to {output}")
         else:
             print(report)
-
+    elif args.command == "web":
+        run_web(host=args.host, port=args.port)

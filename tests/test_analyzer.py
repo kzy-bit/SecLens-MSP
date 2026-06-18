@@ -9,6 +9,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from seclens.agents.analyzer import analyze_case
 from seclens.parsers.input_loader import load_case
+from seclens.web import _case_from_payload, _result_payload
 
 
 class AnalyzerTests(unittest.TestCase):
@@ -26,7 +27,23 @@ class AnalyzerTests(unittest.TestCase):
         self.assertNotEqual(result.risk_level, "高危")
         self.assertLess(result.risk_score, 45)
 
+    def test_web_payload_generates_report(self) -> None:
+        case = _case_from_payload(
+            {
+                "case_id": "WEB-001",
+                "title": "扫码验证账号",
+                "source_type": "screenshot_qr",
+                "urls": "hxxp://verify-login.test/account",
+                "text": "请立即扫码验证账户，否则账号冻结。",
+                "screenshot_text": "企业邮箱登录 验证账户 密码",
+            }
+        )
+        result = analyze_case(case)
+        payload = _result_payload(result)
+        self.assertIn("report_markdown", payload)
+        self.assertGreater(payload["risk_score"], 0)
+        self.assertTrue(payload["findings"])
+
 
 if __name__ == "__main__":
     unittest.main()
-

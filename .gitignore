@@ -9,10 +9,11 @@ env/
 .env
 .env.*
 *.log
+.playwright-cli/
+output/playwright/
 dist/
 build/
 *.egg-info/
 samples/private/
 private/
 secrets/
-
